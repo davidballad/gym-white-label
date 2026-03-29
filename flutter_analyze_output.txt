@@ -1,0 +1,12 @@
+Analyzing Pilaton...                                            
+
+   info - The type parameter name 'Type' matches a visible type name - lib\core\usecases\usecase.dart:6:24 - avoid_types_as_parameter_names
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\admin\presentation\pages\admin_dashboard_page.dart:120:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\admin\presentation\pages\admin_dashboard_page.dart:174:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\admin\presentation\pages\admin_dashboard_page.dart:214:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\admin\presentation\pages\admin_dashboard_page.dart:369:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\subscription\presentation\pages\pending_page.dart:36:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\subscription\presentation\pages\pending_page.dart:38:50 - deprecated_member_use
+warning - Unused import: 'package:matrix_digital/main.dart' - test\widget_test.dart:2:8 - unused_import
+warning - Unused import: 'package:matrix_digital/core/di/injection_container.dart' - test\widget_test.dart:3:8 - unused_import
+

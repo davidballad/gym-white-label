@@ -1,0 +1,28 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper: Is the user an admin in Firestore?
+    function isAdmin() {
+      return request.auth != null && 
+             firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // Helper: Is the user active?
+    function isActive() {
+      return request.auth != null && 
+             firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.membership_status == "active";
+    }
+
+    // Videos and Thumbnails
+    match /videos/{allPaths=**} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+
+    match /thumbnails/{allPaths=**} {
+      allow read: if isActive();
+      allow write: if isAdmin();
+    }
+  }
+}

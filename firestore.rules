@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──────────────────────────────
+
+    // Get the current authenticated user's document
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Check if the current user is an admin
+    function isAdmin() {
+      return request.auth != null && getUserData().role == "admin";
+    }
+
+    // Check if the user is an active member with a specific subscription
+    function isActiveMember() {
+      let userData = getUserData();
+      return request.auth != null && userData.membership_status == "active";
+    }
+
+    // Check if user has Pilates Plus access
+    function hasPilatesAccess() {
+      let userData = getUserData();
+      return isActiveMember() &&
+             (userData.subscription_type == "pilates_plus" ||
+              userData.subscription_type == "both");
+    }
+
+    // ── User Profile Rules ────────────────────────────
+
+    match /users/{userId} {
+      // Any authenticated user can read their own document
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Admins can read ANY user document (for the dashboard)
+      allow read: if isAdmin();
+
+      // Users can update their own profile EXCEPT protected fields
+      allow update: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       !request.resource.data.diff(resource.data).affectedKeys()
+                         .hasAny(['role', 'membership_status', 'subscription_type']);
+
+      // Admins can update any user's membership_status and subscription_type
+      // but CANNOT change another user's role (privilege escalation guard)
+      allow update: if isAdmin() &&
+                       !request.resource.data.diff(resource.data).affectedKeys()
+                         .hasAny(['role']);
+
+      // Only allow creation through Cloud Functions or admin SDK
+      // (registration creates the doc via the app with proper defaults)
+      allow create: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       request.resource.data.role == "member" &&
+                       request.resource.data.membership_status == "pending" &&
+                       request.resource.data.subscription_type == "none";
+    }
+
+    // ── Pilates Video Rules ───────────────────────────
+
+    match /videos/{videoId} {
+      // Only active users with pilates_plus or both can read videos
+      allow read: if hasPilatesAccess();
+
+      // Only admins or Cloud Functions can write videos
+      allow write: if isAdmin();
+    }
+  }
+}

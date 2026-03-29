@@ -1,0 +1,79 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+node_modules/
+.gemini/
+.agent/
+.agents/
+.mcp/
+.firebase/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Android Studio
+android/app/debug
+android/app/profile
+android/app/release
+.gradle/
+**/local.properties
+**/GeneratedPluginRegistrant.java
+android/app/google-services.json
+
+# iOS
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+ios/Runner/GoogleService-Info.plist
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+**/Pods/
+**/*.xcworkspace
+
+# Web
+build/web/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-*-debug.log
+
+# Cloud Functions
+functions/node_modules/
+functions/lib/
+functions/.runtimeconfig.json
+functions/npm-debug.log
+
+# Security / Credentials (Manual keys, if any)
+*.key
+*.pem
+*.jks

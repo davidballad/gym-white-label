@@ -1,0 +1,45 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-*-debug.log"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "pilaton-app",
+          "appId": "1:511230738893:android:df555fb5a39b939c9a4484",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pilaton-app",
+          "configurations": {
+            "android": "1:511230738893:android:df555fb5a39b939c9a4484",
+            "ios": "1:511230738893:ios:b7aa393cdcf15c1f9a4484",
+            "web": "1:511230738893:web:3a6e84607685fbdf9a4484"
+          }
+        }
+      }
+    }
+  }
+}
